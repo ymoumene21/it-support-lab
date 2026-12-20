@@ -43,6 +43,7 @@ using **Microsoft 365 Business Premium**, **Microsoft Entra ID**, **Exchange Onl
 | [T08](tickets/T08-access-to-finance-sharepoint-site.md) | Access to the Finance SharePoint site | Service request | P4 | Resolved (Won't do) |
 | [T09](tickets/T09-deleted-file-onedrive.md) | Deleted an important file from OneDrive | Incident | P3 | Resolved (Done) |
 | [T10](tickets/T10-wifi-connected-no-internet.md) | Connected to Wi-Fi but websites won't load | Incident | P3 | Resolved (Done) |
+| [T11](tickets/T11-laptop-very-slow.md) | Laptop very slow | Incident | P3 | Resolved (Done) |
 
 ## Knowledge base
 
