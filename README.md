@@ -13,20 +13,32 @@ using **Microsoft 365 Business Premium**, **Microsoft Entra ID**, **Exchange Onl
 | Groups | Security group `SG-Finance`, Microsoft 365 group `Sales Team`, distribution list `All Staff`, Teams team `Operations` |
 | Mailboxes | Shared mailbox `accounts@` with Full Access and Send As given on manager approval |
 | MFA | Security defaults replaced by Conditional Access policy `CA01 - Require MFA for all users`, with a break-glass admin excluded |
-| Self-service password reset | Enabled for a pilot group (SG-Finance) and tested end to end with Microsoft Authenticator |
+| Self-service password reset | Piloted with SG-Finance, then rolled out to all users through a change request (CHG01) and tested |
 | SharePoint | Finance site shared with `SG-Finance` only; access requests go to the data owner |
 | Security | Phishing report tested in Defender (User reported submissions); audit logging turned on |
 | Windows and networking | Diagnosed a DNS fault with ipconfig, ping, nslookup and tracert; used Task Manager, Event Viewer and Services (Print Spooler) |
 | Ticketing | Jira Service Management with custom request types (shared mailbox or site access, suspicious email) and resolution values |
+| ITIL in Jira | SLAs per priority on an office-hours calendar, a 2nd line queue, Problem and Change work types, one escalated incident, one problem record and one change request |
 
-## Priorities
+## Priorities and SLAs
 
-| Lab | Jira | Meaning |
-| --- | --- | --- |
-| P1 | Highest | Business stopped |
-| P2 | High | A team is stopped, or a security risk |
-| P3 | Medium | One person affected |
-| P4 | Low | A request or question |
+SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holidays off). The resolution clock pauses while we wait for the customer.
+
+| Lab | Jira | Meaning | First response | Resolution |
+| --- | --- | --- | --- | --- |
+| P1 | Highest | Business stopped | 30 minutes | 4 hours |
+| P2 | High | A team is stopped, or a security risk | 1 hour | 8 hours (1 working day) |
+| P3 | Medium | One person affected | 4 hours | 24 hours (3 working days) |
+| P4 | Low | A request or question | 8 hours | 40 hours (5 working days) |
+
+## ITIL basics (in my own words)
+
+- **Incident:** something that worked has stopped working. Goal: get the user working again fast. Example: T21, a user can't reset his password.
+- **Service request:** the user asks for something standard, and nothing is broken. Example: T03, access to a shared mailbox.
+- **Problem:** the cause behind one or more incidents. Goal: find it and stop the incidents coming back. Example: PRB01, two password tickets from the same cause.
+- **Change:** a planned change to a live system, with a risk, a test plan and a backout plan, approved before anyone touches it. Example: CHG01, SSPR for all users.
+
+**Escalation:** if 1st line can't fix it (no permission or no skill), add the `2nd-line` label and an internal note with everything already checked. The ticket moves to the "2nd line (escalated)" queue.
 
 ## Tickets
 
@@ -44,6 +56,9 @@ using **Microsoft 365 Business Premium**, **Microsoft Entra ID**, **Exchange Onl
 | [T09](tickets/T09-deleted-file-onedrive.md) | Deleted an important file from OneDrive | Incident | P3 | Resolved (Done) |
 | [T10](tickets/T10-wifi-connected-no-internet.md) | Connected to Wi-Fi but websites won't load | Incident | P3 | Resolved (Done) |
 | [T11](tickets/T11-laptop-very-slow.md) | Laptop very slow | Incident | P3 | Resolved (Done) |
+| [T21](tickets/T21-cant-reset-own-password.md) | Can't reset own password (escalated to 2nd line) | Incident | P3 | Resolved (Done) |
+| [PRB01](tickets/PRB01-repeat-password-tickets.md) | Repeat password tickets | Problem | P3 | Resolved (Done) |
+| [CHG01](tickets/CHG01-enable-sspr-all-users.md) | Enable self-service password reset for all users | Change | P3 | Resolved (Done) |
 
 ## Knowledge base
 
@@ -59,3 +74,7 @@ using **Microsoft 365 Business Premium**, **Microsoft Entra ID**, **Exchange Onl
 - A user wasn't asked to re-register MFA because security defaults only challenge risky sign-ins; fixed with Conditional Access (T05).
 - An unlicensed user couldn't be added to a distribution list because he had no mailbox (T02).
 - Global Admin couldn't open a private SharePoint site until added as site admin (T08).
+- My first 2nd line queue filtered on the "Escalated" status, but the Incident workflow has no such status, so escalated incidents would never show. Changed the queue to also match the `2nd-line` label (T21).
+- A Jira ticket created without a request type couldn't take comments (404) until I set the request type (T21).
+- The helpdesk account got error 401 on the SSPR settings: 1st line roles can't change that policy, so the fix had to go to 2nd line (T21).
+- Most incidents T00 to T11 were logged in Jira as "Service request" because the "Get IT help" request type creates service requests.
