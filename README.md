@@ -19,6 +19,7 @@ using **Microsoft 365 Business Premium**, **Microsoft Entra ID**, **Exchange Onl
 | Windows and networking | Diagnosed a DNS fault with ipconfig, ping, nslookup and tracert; used Task Manager, Event Viewer and Services (Print Spooler) |
 | Ticketing | Jira Service Management with custom request types (shared mailbox or site access, suspicious email) and resolution values |
 | PowerShell (Microsoft Graph) | Read-only script that reports users without MFA, run as the helpdesk account with least privilege (Reports Reader role, admin consent for one permission). See the [runbook](scripts/README.md) |
+| AI and automation | Staff guide [Using Copilot safely](ai/copilot-safe-use.md) based on what the tenant really has (Copilot Chat with enterprise data protection), and a [Power Automate flow](ai/new-starter-flow.md): new starter form posts in Teams and raises a Jira ticket by email, tested end to end |
 | ITIL in Jira | SLAs per priority on an office-hours calendar, a 2nd line queue, Problem and Change work types, one escalated incident, one problem record and one change request |
 
 ## Priorities and SLAs
@@ -83,4 +84,5 @@ SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holiday
 - A Jira ticket created without a request type couldn't take comments (404) until I set the request type (T21).
 - The helpdesk account got error 401 on the SSPR settings: 1st line roles can't change that policy, so the fix had to go to 2nd line (T21).
 - Graph PowerShell as the helpdesk account: first "Need admin approval" (fixed with admin consent for one read permission), then 403 "User is not in the allowed roles" (fixed with the read-only Reports Reader role). See the [runbook](scripts/README.md).
+- Power Automate couldn't list any Teams teams because the IT admin wasn't a member of the Operations team; added it as a member and used the team ID while membership synced. See the [flow write-up](ai/new-starter-flow.md).
 - Most incidents T00 to T11 were logged in Jira as "Service request" because the "Get IT help" request type creates service requests.
