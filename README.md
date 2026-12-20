@@ -16,6 +16,7 @@ using **Microsoft 365 Business Premium**, **Microsoft Entra ID**, **Exchange Onl
 | Self-service password reset | Enabled for a pilot group (SG-Finance) and tested end to end with Microsoft Authenticator |
 | SharePoint | Finance site shared with `SG-Finance` only; access requests go to the data owner |
 | Security | Phishing report tested in Defender (User reported submissions); audit logging turned on |
+| Windows and networking | Diagnosed a DNS fault with ipconfig, ping, nslookup and tracert; used Task Manager, Event Viewer and Services (Print Spooler) |
 | Ticketing | Jira Service Management with custom request types (shared mailbox or site access, suspicious email) and resolution values |
 
 ## Priorities
@@ -41,11 +42,13 @@ using **Microsoft 365 Business Premium**, **Microsoft Entra ID**, **Exchange Onl
 | [T07](tickets/T07-outlook-not-showing-new-email.md) | Outlook not showing new emails | Incident | P3 | Resolved (Done) |
 | [T08](tickets/T08-access-to-finance-sharepoint-site.md) | Access to the Finance SharePoint site | Service request | P4 | Resolved (Won't do) |
 | [T09](tickets/T09-deleted-file-onedrive.md) | Deleted an important file from OneDrive | Incident | P3 | Resolved (Done) |
+| [T10](tickets/T10-wifi-connected-no-internet.md) | Connected to Wi-Fi but websites won't load | Incident | P3 | Resolved (Done) |
 
 ## Knowledge base
 
 - [KB01: How to reset your own password](kb/KB01-reset-your-own-password.md)
 - [KB02: How to restore a deleted file in OneDrive](kb/KB02-restore-deleted-file-onedrive.md)
+- [KB03: Wi-Fi connected but websites won't load](kb/KB03-wifi-connected-no-internet.md)
 
 ## Real problems I hit and fixed
 
