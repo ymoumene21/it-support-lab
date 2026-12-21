@@ -21,6 +21,8 @@ using **Microsoft 365 Business Premium**, **Microsoft Entra ID**, **Exchange Onl
 | PowerShell (Microsoft Graph) | Read-only script that reports users without MFA, run as the helpdesk account with least privilege (Reports Reader role, admin consent for one permission). See the [runbook](scripts/README.md) |
 | AI and automation | Staff guide [Using Copilot safely](ai/copilot-safe-use.md) based on what the tenant really has (Copilot Chat with enterprise data protection), and a [Power Automate flow](ai/new-starter-flow.md): new starter form posts in Teams and raises a Jira ticket by email, tested end to end |
 | ITIL in Jira | SLAs per priority on an office-hours calendar, a 2nd line queue, Problem and Change work types, one escalated incident, one problem record and one change request |
+| On-prem Active Directory | Windows Server 2025 domain controller in VirtualBox with AD DS, DNS and DHCP, OUs by department, 10 staff accounts, security groups, Finance and Operations shares with NTFS permissions, and a GPO that maps drives by group. See the [build notes](lab/ad-domain-controller-build.md) |
+| Intune | Windows 11 laptop Entra joined and enrolled in Intune, compliance policy CP01 checked setting by setting, and the Intune Help Desk Operator role for the service desk through a group (T17, CHG02) |
 
 ## Priorities and SLAs
 
@@ -61,6 +63,8 @@ SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holiday
 | [T21](tickets/T21-cant-reset-own-password.md) | Can't reset own password (escalated to 2nd line) | Incident | P3 | Resolved (Done) |
 | [PRB01](tickets/PRB01-repeat-password-tickets.md) | Repeat password tickets | Problem | P3 | Resolved (Done) |
 | [CHG01](tickets/CHG01-enable-sspr-all-users.md) | Enable self-service password reset for all users | Change | P3 | Resolved (Done) |
+| [T17](tickets/T17-new-laptop-setup-liam-doyle.md) | New laptop setup: Liam Doyle (Entra join and Intune) | Service request | P4 | In progress |
+| [CHG02](tickets/CHG02-intune-help-desk-operator-role.md) | Give the service desk the Intune Help Desk Operator role | Change | P4 | Implemented, test not passed yet |
 
 ## Knowledge base
 
@@ -86,3 +90,7 @@ SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holiday
 - Graph PowerShell as the helpdesk account: first "Need admin approval" (fixed with admin consent for one read permission), then 403 "User is not in the allowed roles" (fixed with the read-only Reports Reader role). See the [runbook](scripts/README.md).
 - Power Automate couldn't list any Teams teams because the IT admin wasn't a member of the Operations team; added it as a member and used the team ID while membership synced. See the [flow write-up](ai/new-starter-flow.md).
 - Most incidents T00 to T11 were logged in Jira as "Service request" because the "Get IT help" request type creates service requests.
+- Domain controller promotion "failed" twice with "argument not recognized". `Get-ADDomain` showed the first run had already worked, so I was re-running it on a finished DC. See the [build notes](lab/ad-domain-controller-build.md).
+- Thought I had deleted a GPO, but it was only the link under the OU. Relinked it.
+- A new laptop showed Not compliant: Defender definitions were 460 days old because the install image was old. Updated them (T17).
+- Intune sync failed with 0x80072f9a until the enrolled user signed in on the laptop and re-entered their password. A restart did not fix it (T17).
