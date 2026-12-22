@@ -22,7 +22,7 @@ using **Microsoft 365 Business Premium**, **Microsoft Entra ID**, **Exchange Onl
 | AI and automation | Staff guide [Using Copilot safely](ai/copilot-safe-use.md) based on what the tenant really has (Copilot Chat with enterprise data protection), and a [Power Automate flow](ai/new-starter-flow.md): new starter form posts in Teams and raises a Jira ticket by email, tested end to end |
 | ITIL in Jira | SLAs per priority on an office-hours calendar, a 2nd line queue, Problem and Change work types, one escalated incident, one problem record and one change request |
 | On-prem Active Directory | Windows Server 2025 domain controller in VirtualBox with AD DS, DNS and DHCP, OUs by department, 10 staff accounts, security groups, Finance and Operations shares with NTFS permissions, and a GPO that maps drives by group. See the [build notes](lab/ad-domain-controller-build.md) |
-| Intune | Windows 11 laptop Entra joined and enrolled in Intune, compliance policy CP01 checked setting by setting, and the Intune Help Desk Operator role for the service desk through a group (T17, CHG02) |
+| Intune | Windows 11 laptop Entra joined and enrolled in Intune, compliance policy CP01 checked setting by setting, the Intune Help Desk Operator role for the service desk through a group, an app pushed through a group that 1st line manages, a remote restart, and a BitLocker recovery that ended in a rebuild (T16, T17, T22, CHG02) |
 
 ## Priorities and SLAs
 
@@ -63,7 +63,9 @@ SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holiday
 | [T21](tickets/T21-cant-reset-own-password.md) | Can't reset own password (escalated to 2nd line) | Incident | P3 | Resolved (Done) |
 | [PRB01](tickets/PRB01-repeat-password-tickets.md) | Repeat password tickets | Problem | P3 | Resolved (Done) |
 | [CHG01](tickets/CHG01-enable-sspr-all-users.md) | Enable self-service password reset for all users | Change | P3 | Resolved (Done) |
+| [T16](tickets/T16-install-adobe-reader-and-remote-restart.md) | Install Adobe Acrobat Reader and restart the laptop remotely (Intune) | Service request | P4 | Resolved |
 | [T17](tickets/T17-new-laptop-setup-liam-doyle.md) | New laptop setup: Liam Doyle (Entra join and Intune) | Service request | P4 | Resolved |
+| [T22](tickets/T22-bitlocker-recovery-then-cannot-sign-in.md) | BitLocker recovery screen, then can't sign in (laptop rebuilt) | Incident | P2 | Resolved |
 | [CHG02](tickets/CHG02-intune-help-desk-operator-role.md) | Give the service desk the Intune Help Desk Operator role | Change | P4 | Closed (successful) |
 
 ## Knowledge base
@@ -95,3 +97,6 @@ SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holiday
 - A new laptop showed Not compliant: Defender definitions were 460 days old because the install image was old. Updated them (T17).
 - Intune sync failed with 0x80072f9a. A restart did not fix it. When the user signed in and re-entered their password, the laptop re-enrolled with a new Intune record and sync worked (T17).
 - After giving the helpdesk the Intune Help Desk Operator role, remote actions were still greyed out a few minutes later. They worked the next morning (CHG02).
+- The laptop started on a BitLocker recovery screen. The Key ID matched in Intune, so the key was right, but afterwards the user still couldn't sign in and the laptop stopped checking in. Rebuilt it from a clean snapshot, deleted the old Intune and Entra records as admin (Delete is greyed out for helpdesk) and enrolled it again (T22).
+- When I reconnected the laptop I used the email box under Connect instead of the "Join this device" link, so it came back Entra registered (Personal), not joined. Still to fix (T22).
+- A remote restart stayed "Pending" because the laptop had not checked in. A sync from the laptop picked it up (T16).
