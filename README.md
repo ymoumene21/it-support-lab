@@ -63,8 +63,8 @@ SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holiday
 | [T21](tickets/T21-cant-reset-own-password.md) | Can't reset own password (escalated to 2nd line) | Incident | P3 | Resolved (Done) |
 | [PRB01](tickets/PRB01-repeat-password-tickets.md) | Repeat password tickets | Problem | P3 | Resolved (Done) |
 | [CHG01](tickets/CHG01-enable-sspr-all-users.md) | Enable self-service password reset for all users | Change | P3 | Resolved (Done) |
-| [T17](tickets/T17-new-laptop-setup-liam-doyle.md) | New laptop setup: Liam Doyle (Entra join and Intune) | Service request | P4 | In progress |
-| [CHG02](tickets/CHG02-intune-help-desk-operator-role.md) | Give the service desk the Intune Help Desk Operator role | Change | P4 | Implemented, test not passed yet |
+| [T17](tickets/T17-new-laptop-setup-liam-doyle.md) | New laptop setup: Liam Doyle (Entra join and Intune) | Service request | P4 | Resolved |
+| [CHG02](tickets/CHG02-intune-help-desk-operator-role.md) | Give the service desk the Intune Help Desk Operator role | Change | P4 | Closed (successful) |
 
 ## Knowledge base
 
@@ -93,4 +93,5 @@ SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holiday
 - Domain controller promotion "failed" twice with "argument not recognized". `Get-ADDomain` showed the first run had already worked, so I was re-running it on a finished DC. See the [build notes](lab/ad-domain-controller-build.md).
 - Thought I had deleted a GPO, but it was only the link under the OU. Relinked it.
 - A new laptop showed Not compliant: Defender definitions were 460 days old because the install image was old. Updated them (T17).
-- Intune sync failed with 0x80072f9a until the enrolled user signed in on the laptop and re-entered their password. A restart did not fix it (T17).
+- Intune sync failed with 0x80072f9a. A restart did not fix it. When the user signed in and re-entered their password, the laptop re-enrolled with a new Intune record and sync worked (T17).
+- After giving the helpdesk the Intune Help Desk Operator role, remote actions were still greyed out a few minutes later. They worked the next morning (CHG02).

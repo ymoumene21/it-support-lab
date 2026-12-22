@@ -9,7 +9,7 @@
 | Implemented by | 2nd line (Global Administrator) |
 | Opened | 21 Dec 2026 |
 | Jira | Not logged in Jira yet |
-| Status | Implemented, test not passed yet |
+| Status | Closed (successful) |
 
 ## Reason
 The helpdesk account can see devices in Intune, but Sync, Restart, Collect diagnostics and Delete are greyed out. 1st line needs to sync and restart devices and wipe leavers' laptops.
@@ -40,10 +40,11 @@ Delete the "1st line service desk" assignment, or remove the helpdesk account fr
 3. Groups > New group: SG-Intune-Helpdesk, Security, Assigned, member Younes Helpdesk. Intune showed "Group created".
 4. Roles > Help Desk Operator > Assignments > Assign, as above. Intune showed "1st line service desk successfully created".
 5. Test (as helpdesk, about 5 minutes later): Sync still greyed out.
-6. Test again 20 minutes later: opening MF-PC01 as helpdesk now gives "Not found" (error 404), although the device list still shows it.
+6. Test again 20 minutes later: opening MF-PC01 as helpdesk gave "Not found" (error 404). This was not the role: the laptop had just re-enrolled and the old Intune record was gone (see T17).
+7. Test next morning, as helpdesk: Sync and Run remediation enabled. Sync > Sync device: "Sync initiated. Sync will occur when the device is notified."
 
 ## Result
-Not passed yet. Next: wait longer, sign the helpdesk account out and in again, and test again.
+Test passed. The helpdesk account can run remote actions on devices. I did not record how long the role took to apply, only that it was not working after about 5 minutes and was working the next morning.
 
 ## Notes and lessons
 - Least privilege: Help Desk Operator, not Intune Administrator, for day-to-day 1st line work.
@@ -54,3 +55,4 @@ Not passed yet. Next: wait longer, sign the helpdesk account out and in again, a
 ![Before: Restart greyed out for helpdesk](../screenshots/intune-helpdesk-before-role-restart-greyed.jpg)
 ![Group created](../screenshots/intune-sg-intune-helpdesk-created.jpg)
 ![Role assignment created](../screenshots/intune-role-help-desk-operator-assigned.jpg)
+![After: helpdesk can sync](../screenshots/intune-helpdesk-sync-initiated.jpg)
