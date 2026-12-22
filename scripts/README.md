@@ -64,9 +64,11 @@ Sarah  Collins sarah.collins@MerseyFreightLtd.onmicrosoft.com   False
 - The 403 run stopped before `Disconnect-MgGraph`, so I added `try / finally`: the script now always signs out, even after an error.
 - Consent and roles are two different locks: consent lets the **app** ask for data, the **role** decides what the person can see.
 - Give the smallest role that does the job (Reports Reader, not Global Reader or Global Administrator).
-- One display name has a double space ("Sarah  Collins"). Small data-quality fix for later.
+- One display name had a double space ("Sarah  Collins"). Fixed later in Entra > Users > Sarah Collins > Properties > Identity: display name set to "Sarah Collins" and saved ("Successfully updated user"). The output above is the original run.
 
 ## Evidence
 ![Need admin approval](../screenshots/graph-cli-need-admin-approval.png)
 ![Reports Reader before](../screenshots/reports-reader-before-none.jpg)
 ![Reports Reader after](../screenshots/reports-reader-after-helpdesk.jpg)
+![Display name with a double space](../screenshots/entra-sarah-display-name-double-space.png)
+![Display name fixed](../screenshots/entra-sarah-display-name-fixed.jpg)

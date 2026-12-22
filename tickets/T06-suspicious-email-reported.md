@@ -6,6 +6,7 @@
 | Priority | P2 (High) |
 | Reported by | Aisha Khan, Finance Manager |
 | Opened | 19 Dec 2026 |
+| Jira | IT-7 (priority was set to Highest by mistake; corrected to High, which matches P2, on 22 Dec 2026) |
 | Status | Resolved (Done) |
 
 ## Summary

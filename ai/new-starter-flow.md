@@ -37,6 +37,10 @@ Submitted a test response for a made-up starter: Olivia Grant, Transport Planner
 ![Run history](../screenshots/flow-run-succeeded.jpg)
 ![Teams post](../screenshots/flow-teams-post.jpg)
 
+Olivia Grant was a test entry, so on 22 Dec 2026 I added an internal note to IT-16 saying so and resolved it as Done. It had sat in Waiting for support for days, so its first-response SLA shows as breached. Lesson: close test tickets straight away so they don't distort the SLA figures.
+
+![IT-16 resolved](../screenshots/jira-it16-resolved-done.jpg)
+
 ## Real problems I hit and fixed
 | Problem | What I saw | Fix |
 | --- | --- | --- |
