@@ -70,6 +70,8 @@ SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holiday
 | [T15](tickets/T15-leaver-liam-doyle.md) | Leaver: Liam Doyle (block, revoke, wipe, shared mailbox, licence) | Service request | P3 | Resolved |
 | [T16](tickets/T16-install-adobe-reader-and-remote-restart.md) | Install Adobe Acrobat Reader and restart the laptop remotely (Intune) | Service request | P4 | Resolved |
 | [T17](tickets/T17-new-laptop-setup-liam-doyle.md) | New laptop setup: Liam Doyle (Entra join and Intune) | Service request | P4 | Resolved |
+| [T18](tickets/T18-printer-not-working-print-spooler.md) | Can't print: error 0x800706ba (Print Spooler stopped) | Incident | P3 | Resolved |
+| [T20](tickets/T20-remote-support-quick-assist.md) | Remote support session with Quick Assist | Service request | P4 | Resolved |
 | [T22](tickets/T22-bitlocker-recovery-then-cannot-sign-in.md) | BitLocker recovery screen, then can't sign in (laptop rebuilt) | Incident | P2 | Resolved |
 | [CHG02](tickets/CHG02-intune-help-desk-operator-role.md) | Give the service desk the Intune Help Desk Operator role | Change | P4 | Closed (successful) |
 
@@ -78,6 +80,9 @@ SLA clocks run on office hours only (Mon to Fri, 09:00 to 17:00, UK bank holiday
 - [KB01: How to reset your own password](kb/KB01-reset-your-own-password.md)
 - [KB02: How to restore a deleted file in OneDrive](kb/KB02-restore-deleted-file-onedrive.md)
 - [KB03: Wi-Fi connected but websites won't load](kb/KB03-wifi-connected-no-internet.md)
+- [KB04: I can't print](kb/KB04-printer-not-working.md)
+- [KB05: Share your screen with IT (Quick Assist)](kb/KB05-screen-sharing-with-it-quick-assist.md)
+- [KB06: My account is locked out](kb/KB06-account-locked-out.md)
 
 ## Scripts
 
