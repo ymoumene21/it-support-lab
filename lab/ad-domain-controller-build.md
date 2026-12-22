@@ -28,6 +28,8 @@ Both VMs were created with one VBoxManage script (VM settings, disks, the NAT Ne
    - Share permissions: Domain Admins Full, the team's group Change.
    - NTFS: inheritance removed (so the default Users access is gone), the team's group Modify, Domain Admins and SYSTEM Full.
 9. GPO **GPO-Staff-Mapped-Drives** linked to the Staff OU: F: to `\\MF-DC01\Finance` for SG-Finance and O: to `\\MF-DC01\Operations` for SG-Operations (Drive Maps with item-level targeting).
+10. Account lockout policy (added 22 Dec in T12): the default domain policy had LockoutThreshold 0 (never lock). Set to 5 bad passwords, 15-minute lockout and 15-minute window.
+11. MF-PC01 joined to the domain on 22 Dec (T14). It is still in the default Computers container; moving it to the Computers OU is a follow-up.
 
 ## Real problems I hit and fixed
 | Problem | What I saw | Fix |
@@ -37,6 +39,8 @@ Both VMs were created with one VBoxManage script (VM settings, disks, the NAT Ne
 | Safe Mode password "do not match" twice | "Input and confirm input for SafeModeAdministratorPassword do not match" | Typed it again carefully. It matched on the third try. |
 | Mapped drives missing from the GPO | Drive Maps was empty | The drives were never saved. Added F: and O: again. |
 | Deleted the GPO by mistake (I thought) | The item under the Staff OU was gone | It was only the **link**. The GPO was still in Group Policy Objects. Relinked it with "Link an Existing GPO". |
+
+On 22 Dec, after the DC had been switched off without a clean shutdown, Server 2025 showed the Shutdown Event Tracker ("Why did the computer shut down unexpectedly?") at sign-in. I cancelled it. Shut the VM down from Windows, not with VirtualBox Power off.
 
 Before the static IP, the DC had **169.254.238.53** with no gateway (no DHCP server on MerseyNet yet). That is the same symptom as ticket T14.
 
